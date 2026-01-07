@@ -1,0 +1,82 @@
+{
+  "../../@crx/manifest": {
+    "file": "assets/crx-manifest.js-Lh-aQosr.js",
+    "name": "crx-manifest.js",
+    "src": "../../@crx/manifest",
+    "isEntry": true
+  },
+  "_constants-B89UHhsQ.js": {
+    "file": "assets/constants-B89UHhsQ.js",
+    "name": "constants"
+  },
+  "_globals-!~{009}~.js": {
+    "file": "assets/globals-gAaVMwjX.css",
+    "src": "_globals-!~{009}~.js"
+  },
+  "_globals-Dr-eedEv.js": {
+    "file": "assets/globals-Dr-eedEv.js",
+    "name": "globals",
+    "css": [
+      "assets/globals-gAaVMwjX.css"
+    ]
+  },
+  "_modulepreload-polyfill-DTsWB9Rp.js": {
+    "file": "assets/modulepreload-polyfill-DTsWB9Rp.js",
+    "name": "modulepreload-polyfill"
+  },
+  "_utils-C-Zaocjt.js": {
+    "file": "assets/utils-C-Zaocjt.js",
+    "name": "utils"
+  },
+  "src/background/offscreen.html": {
+    "file": "assets/offscreen-BdCjUhXy.js",
+    "name": "offscreen",
+    "src": "src/background/offscreen.html",
+    "isEntry": true,
+    "imports": [
+      "_modulepreload-polyfill-DTsWB9Rp.js",
+      "_constants-B89UHhsQ.js"
+    ]
+  },
+  "src/background/service-worker.ts": {
+    "file": "assets/service-worker.ts-9EdfbUXM.js",
+    "name": "service-worker.ts",
+    "src": "src/background/service-worker.ts",
+    "isEntry": true,
+    "imports": [
+      "_utils-C-Zaocjt.js"
+    ]
+  },
+  "src/permission/permission.html": {
+    "file": "assets/permission-j0OJxHg1.js",
+    "name": "permission",
+    "src": "src/permission/permission.html",
+    "isEntry": true,
+    "imports": [
+      "_modulepreload-polyfill-DTsWB9Rp.js"
+    ]
+  },
+  "src/popup/index.html": {
+    "file": "assets/index.html-ChhVfQpY.js",
+    "name": "index.html",
+    "src": "src/popup/index.html",
+    "isEntry": true,
+    "imports": [
+      "_modulepreload-polyfill-DTsWB9Rp.js",
+      "_globals-Dr-eedEv.js",
+      "_constants-B89UHhsQ.js"
+    ]
+  },
+  "src/sidepanel/index.html": {
+    "file": "assets/index.html-C9Q9rdPh.js",
+    "name": "index.html",
+    "src": "src/sidepanel/index.html",
+    "isEntry": true,
+    "imports": [
+      "_modulepreload-polyfill-DTsWB9Rp.js",
+      "_globals-Dr-eedEv.js",
+      "_utils-C-Zaocjt.js",
+      "_constants-B89UHhsQ.js"
+    ]
+  }
+}

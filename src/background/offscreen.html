@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LiveScribe Offscreen</title>
+</head>
+<body>
+  <!-- 
+    Offscreen Document for LiveScribe
+    
+    This document hosts Web Workers for:
+    - Audio capture and VAD processing
+    - Whisper ML inference
+    
+    It has no visible UI and is created/destroyed by the service worker.
+  -->
+  <script type="module" src="./offscreen.ts"></script>
+</body>
+</html>
