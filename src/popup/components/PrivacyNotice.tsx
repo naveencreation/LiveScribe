@@ -1,21 +1,16 @@
 /**
- * PrivacyNotice - Trust-building privacy reassurance
+ * PrivacyNotice - Static reassurance about local processing
  * Maps to UX.md: PopupRoot > PrivacyNotice
- * 
- * UX Copy from UX.md §3:
- * "Audio stays on your device. Nothing is uploaded."
  */
 
 import React from 'react'
+import { Shield } from 'lucide-react'
 
 export function PrivacyNotice() {
     return (
-        <div className="flex items-start gap-2 p-3 rounded-lg bg-muted/50">
-            <span className="font-bold text-sm text-primary">LOCK</span>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-                <span className="font-medium">Privacy-first.</span>{' '}
-                Audio stays on your device. Nothing is uploaded.
-            </p>
+        <div className="flex items-center justify-center gap-2 py-3 text-xs text-muted-foreground">
+            <Shield className="w-3.5 h-3.5 text-green-500" />
+            <span>Privacy Protected. Audio is processed locally.</span>
         </div>
     )
 }

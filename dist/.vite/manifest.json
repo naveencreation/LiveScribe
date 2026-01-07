@@ -10,14 +10,14 @@
     "name": "constants"
   },
   "_globals-!~{009}~.js": {
-    "file": "assets/globals-Dt5-_ZwU.css",
+    "file": "assets/globals-CeEM7Yeb.css",
     "src": "_globals-!~{009}~.js"
   },
-  "_globals-CDE_JebU.js": {
-    "file": "assets/globals-CDE_JebU.js",
+  "_globals-C7mnhlT9.js": {
+    "file": "assets/globals-C7mnhlT9.js",
     "name": "globals",
     "css": [
-      "assets/globals-Dt5-_ZwU.css"
+      "assets/globals-CeEM7Yeb.css"
     ]
   },
   "_modulepreload-polyfill-DTsWB9Rp.js": {
@@ -57,24 +57,24 @@
     ]
   },
   "src/popup/index.html": {
-    "file": "assets/index.html-B1Znfulm.js",
+    "file": "assets/index.html-DvPoaOd6.js",
     "name": "index.html",
     "src": "src/popup/index.html",
     "isEntry": true,
     "imports": [
       "_modulepreload-polyfill-DTsWB9Rp.js",
-      "_globals-CDE_JebU.js",
+      "_globals-C7mnhlT9.js",
       "_constants-B89UHhsQ.js"
     ]
   },
   "src/sidepanel/index.html": {
-    "file": "assets/index.html-DE0hhMQn.js",
+    "file": "assets/index.html-D40-CVqO.js",
     "name": "index.html",
     "src": "src/sidepanel/index.html",
     "isEntry": true,
     "imports": [
       "_modulepreload-polyfill-DTsWB9Rp.js",
-      "_globals-CDE_JebU.js",
+      "_globals-C7mnhlT9.js",
       "_utils-C-Zaocjt.js",
       "_constants-B89UHhsQ.js"
     ]

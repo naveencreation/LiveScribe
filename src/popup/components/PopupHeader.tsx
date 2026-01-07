@@ -4,19 +4,22 @@
  */
 
 import React from 'react'
+import { Mic } from 'lucide-react'
 
 export function PopupHeader() {
     return (
-        <header className="border-b border-border px-4 py-3">
-            <div className="flex items-center gap-2">
-                <span className="text-xl font-bold text-primary">LS</span>
+        <header className="px-4 pt-6 pb-4">
+            <div className="flex items-center justify-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 to-purple-600 flex items-center justify-center shadow-lg shadow-purple-500/30">
+                    <Mic className="w-5 h-5 text-white" />
+                </div>
                 <div>
-                    <h1 className="text-lg font-semibold tracking-tight">LiveScribe</h1>
-                    <p className="text-xs text-muted-foreground">
-                        Live transcription, right in your browser
-                    </p>
+                    <h1 className="text-xl font-bold tracking-tight text-foreground">LiveScribe</h1>
                 </div>
             </div>
+            <p className="text-center text-xs text-muted-foreground mt-2">
+                Privacy-first live transcription
+            </p>
         </header>
     )
 }
