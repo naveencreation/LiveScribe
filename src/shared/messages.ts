@@ -1,52 +1,90 @@
 /**
  * LiveScribe - Message Contracts
- * 
- * Type-safe message definitions for communication between:
- * - Popup ↔ Service Worker
- * - Side Panel ↔ Service Worker
- * - Service Worker ↔ Offscreen Document
- * - Offscreen Document ↔ Workers (Audio, Whisper)
  *
- * All messages follow the pattern: { type: string, payload?: T }
+ * Type-safe message definitions for communication between:
+ * - Popup 4 Service Worker
+ * - Side Panel 4 Service Worker
+ * - Service Worker 4 Offscreen Document
+ * - Offscreen Document 4 Workers (Audio, Whisper)
+ *
+ * All messages follow the pattern: { type, payload, timestamp, version, ack, retry }
  */
 
 import type { AudioSource, WhisperModel, TranscriptChunk, SessionStats, SessionStatus } from './types'
 
 // ============================================================================
-// Popup ↔ Service Worker Messages
+// Standard Message Protocol
 // ============================================================================
 
-export interface StartSessionMessage {
-    type: 'START_SESSION'
-    payload: {
-        audioSource: AudioSource
-        model: WhisperModel
-        language: string
+export interface ExtensionMessage<T = any> {
+    type: string;
+    payload?: T;
+    timestamp: number;
+    version: string;
+    ack?: boolean;
+    retry?: number;
+}
+
+export const EXTENSION_VERSION = '1.0.0'; // Keep in sync with manifest
+export const MESSAGE_ACK_TIMEOUT = 2000; // ms
+export const MESSAGE_MAX_RETRIES = 3;
+
+// Utility: create a message
+export function createMessage<T>(type: string, payload?: T, retry = 0): ExtensionMessage<T> {
+    return {
+        type,
+        payload,
+        timestamp: Date.now(),
+        version: EXTENSION_VERSION,
+        retry,
+    };
+}
+
+// Utility: check if message is ack
+export function isAck(msg: ExtensionMessage): boolean {
+    return !!msg.ack;
+}
+
+// Utility: create ack message
+export function createAck(msg: ExtensionMessage): ExtensionMessage {
+    return { ...msg, ack: true };
+}
+
+// Utility: send message with ack/retry
+export async function sendMessageWithAck<T = any>(
+    message: ExtensionMessage<T>,
+    sendFn: (msg: ExtensionMessage<T>) => Promise<void>,
+    onAck: () => void,
+    onTimeout: (retry: number) => void
+): Promise<void> {
+    let retries = 0;
+    let acked = false;
+    while (retries <= MESSAGE_MAX_RETRIES && !acked) {
+        await sendFn({ ...message, retry: retries });
+        await new Promise((resolve) => setTimeout(resolve, MESSAGE_ACK_TIMEOUT));
+        if (acked) break;
+        retries++;
+        onTimeout(retries);
+    }
+    if (!acked) {
+        throw new Error('Message not acknowledged after max retries');
     }
 }
 
-export interface StopSessionMessage {
-    type: 'STOP_SESSION'
-}
-
-export interface PauseSessionMessage {
-    type: 'PAUSE_SESSION'
-}
-
-export interface ResumeSessionMessage {
-    type: 'RESUME_SESSION'
-}
-
-export interface GetSessionStateMessage {
-    type: 'GET_SESSION_STATE'
-}
+// ============================================================================
+// Popup 4 Service Worker Messages (typed payloads)
+// ============================================================================
 
 export type PopupToServiceWorkerMessage =
-    | StartSessionMessage
-    | StopSessionMessage
-    | PauseSessionMessage
-    | ResumeSessionMessage
-    | GetSessionStateMessage
+    | ExtensionMessage<{
+        audioSource: AudioSource;
+        model: WhisperModel;
+        language: string;
+    }> & { type: 'START_SESSION' }
+    | ExtensionMessage & { type: 'STOP_SESSION' }
+    | ExtensionMessage & { type: 'PAUSE_SESSION' }
+    | ExtensionMessage & { type: 'RESUME_SESSION' }
+    | ExtensionMessage & { type: 'GET_SESSION_STATE' }
 
 // ============================================================================
 // Service Worker ↔ UI Messages (broadcast to Popup & Side Panel)
@@ -276,14 +314,4 @@ export function isMessageType<T extends AnyMessage>(
     type: T['type']
 ): message is T {
     return message.type === type
-}
-
-/**
- * Create a typed message
- */
-export function createMessage<T extends AnyMessage>(
-    type: T['type'],
-    payload?: T extends { payload: infer P } ? P : never
-): T {
-    return (payload !== undefined ? { type, payload } : { type }) as T
 }

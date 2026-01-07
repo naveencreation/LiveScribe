@@ -6,7 +6,8 @@
   "permissions": [
     "sidePanel",
     "storage",
-    "offscreen"
+    "offscreen",
+    "alarms"
   ],
   "action": {
     "default_popup": "src/popup/index.html",

@@ -14,6 +14,7 @@ const manifest = {
         'sidePanel' as const,
         'storage' as const,
         'offscreen' as const,
+        'alarms' as const,
     ],
 
     action: {
