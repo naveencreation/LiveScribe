@@ -1,11 +1,6 @@
 /**
  * ChunkProcessingIndicator - Shows current processing state
  * Maps to UX.md: TranscriptViewport > ChunkProcessingIndicator
- * 
- * UX Rules from UX.md §4:
- * - Show "processing…" for active chunk
- * - No spinner (spinners feel broken)
- * - "processing…" fades in
  */
 
 import React from 'react'
@@ -18,16 +13,28 @@ interface ChunkProcessingIndicatorProps {
 
 export function ChunkProcessingIndicator({ status }: ChunkProcessingIndicatorProps) {
     const isProcessing = status === 'processing'
-    const isListening = status === 'listening'
 
     return (
-        <div className="flex items-start gap-3 animate-pulse">
-            <span className="text-xs font-mono text-muted-foreground/50 bg-muted/50 px-2 py-0.5 rounded shrink-0 mt-0.5">
-                --:--
-            </span>
-            <p className="text-sm text-muted-foreground italic">
-                {isProcessing ? UI_CONFIG.PROCESSING_TEXT : UI_CONFIG.LISTENING_TEXT}
-            </p>
+        <div className="p-4 rounded-xl bg-purple-500/5 border border-purple-500/10">
+            <div className="flex items-center gap-3">
+                {/* Animated waveform */}
+                <div className="flex items-center gap-1">
+                    {[1, 2, 3, 4].map((i) => (
+                        <div
+                            key={i}
+                            className="w-1 bg-purple-400 rounded-full animate-pulse"
+                            style={{
+                                height: `${8 + Math.random() * 8}px`,
+                                animationDelay: `${i * 0.1}s`,
+                            }}
+                        />
+                    ))}
+                </div>
+
+                <p className="text-sm text-purple-400 italic animate-pulse">
+                    {isProcessing ? UI_CONFIG.PROCESSING_TEXT : UI_CONFIG.LISTENING_TEXT}
+                </p>
+            </div>
         </div>
     )
 }

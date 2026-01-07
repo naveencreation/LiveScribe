@@ -51,6 +51,7 @@ export type SessionStatus =
     | 'initializing'
     | 'listening'
     | 'processing'
+    | 'paused'
     | 'completed'
     | 'error'
 

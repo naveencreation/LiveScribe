@@ -6,6 +6,7 @@
  */
 
 import React, { useEffect } from 'react'
+import { Mic } from 'lucide-react'
 import { useSessionStore, selectIsRecording } from '../shared/store'
 import { SessionHeader } from './components/SessionHeader'
 import { TranscriptViewport } from './components/TranscriptViewport'
@@ -104,9 +105,11 @@ export function SidePanel() {
                 <SessionHeader />
                 <div className="flex-1 flex items-center justify-center p-8">
                     <div className="text-center">
-                        <span className="text-4xl mb-4 block">MIC</span>
-                        <h2 className="text-lg font-semibold mb-2">Ready to transcribe</h2>
-                        <p className="text-sm text-muted-foreground">
+                        <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-violet-600/20 to-purple-600/20 flex items-center justify-center mx-auto mb-6 border border-purple-500/20">
+                            <Mic className="w-10 h-10 text-purple-400" />
+                        </div>
+                        <h2 className="text-xl font-semibold mb-2 text-foreground">Ready to transcribe</h2>
+                        <p className="text-sm text-muted-foreground max-w-[200px] mx-auto">
                             Click the extension icon to start a new session
                         </p>
                     </div>

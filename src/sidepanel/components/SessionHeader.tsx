@@ -1,13 +1,10 @@
 /**
  * SessionHeader - Recording status and configuration badges
  * Maps to UX.md: SidePanelRoot > SessionHeader
- * 
- * UX Copy from UX.md §3:
- * - "Recording from: Microphone"
- * - "Whisper Tiny · Local Processing"
  */
 
 import React from 'react'
+import { Mic } from 'lucide-react'
 import { useSessionStore, selectIsRecording, selectSessionDuration } from '../../shared/store'
 import { MODEL_CONFIGS } from '../../shared/types'
 import { formatTime } from '../../shared/utils'
@@ -26,9 +23,9 @@ export function SessionHeader() {
     }[audioSource]
 
     return (
-        <header className="border-b border-border px-4 py-3">
+        <header className="border-b border-border px-4 py-4 bg-card/50">
             <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-3">
                     {/* Recording indicator */}
                     {isRecording && (
                         <span className="relative flex h-3 w-3">
@@ -38,15 +35,31 @@ export function SessionHeader() {
                     )}
 
                     <div>
-                        <p className="text-sm font-medium">
+                        <p className="text-sm font-medium text-foreground">
                             {status === 'idle' && 'Ready'}
-                            {status === 'initializing' && 'Loading model...'}
-                            {status === 'listening' && `Recording from: ${audioSourceLabel}`}
-                            {status === 'processing' && 'Processing speech...'}
-                            {status === 'completed' && 'Transcription complete'}
-                            {status === 'error' && 'Error'}
+                            {status === 'initializing' && (
+                                <span className="text-purple-400">Loading model...</span>
+                            )}
+                            {status === 'listening' && (
+                                <>
+                                    <span className="text-muted-foreground">Recording from: </span>
+                                    <span className="text-foreground">{audioSourceLabel}</span>
+                                </>
+                            )}
+                            {status === 'processing' && (
+                                <span className="text-purple-400 animate-pulse">Processing speech...</span>
+                            )}
+                            {status === 'paused' && (
+                                <span className="text-yellow-400">Paused</span>
+                            )}
+                            {status === 'completed' && (
+                                <span className="text-green-400">Transcription complete</span>
+                            )}
+                            {status === 'error' && (
+                                <span className="text-red-400">Error</span>
+                            )}
                         </p>
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-xs text-muted-foreground mt-0.5">
                             {modelConfig.label} · Local Processing
                         </p>
                     </div>
@@ -54,7 +67,7 @@ export function SessionHeader() {
 
                 {/* Duration timer */}
                 {isRecording && (
-                    <div className="text-sm font-mono text-muted-foreground">
+                    <div className="text-2xl font-bold tabular-nums text-foreground">
                         {formatTime(duration)}
                     </div>
                 )}

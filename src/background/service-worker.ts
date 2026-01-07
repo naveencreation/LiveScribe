@@ -481,7 +481,7 @@ async function handleUIMessage(
                 break
 
             case 'PAUSE_SESSION':
-                updateStatus('idle')
+                updateStatus('paused')
                 sendResponse(createAck(message))
                 break
 

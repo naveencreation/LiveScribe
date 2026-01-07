@@ -1,10 +1,6 @@
 /**
  * TranscriptChunk - Single transcript segment with timestamp
  * Maps to UX.md: TranscriptViewport > TranscriptChunk
- * 
- * UX Rules:
- * - Show timestamp
- * - Append-only (never edit or correct)
  */
 
 import React from 'react'
@@ -17,15 +13,15 @@ interface TranscriptChunkProps {
 
 export function TranscriptChunk({ chunk }: TranscriptChunkProps) {
     return (
-        <div className="group">
+        <div className="p-4 rounded-xl bg-card/50 border border-white/5 hover:bg-card/80 transition-colors">
             <div className="flex items-start gap-3">
                 {/* Timestamp badge */}
-                <span className="text-xs font-mono text-muted-foreground bg-muted px-2 py-0.5 rounded shrink-0 mt-0.5">
+                <span className="text-xs font-mono text-purple-400 bg-purple-500/10 px-2 py-1 rounded-lg shrink-0">
                     {formatTimestamp(chunk.timestamp)}
                 </span>
 
                 {/* Transcript text */}
-                <p className="text-sm leading-relaxed flex-1">
+                <p className="text-sm leading-relaxed flex-1 text-foreground">
                     {chunk.text}
                 </p>
             </div>

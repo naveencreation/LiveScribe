@@ -185,7 +185,7 @@ function countWords(text: string): number {
 // ============================================================================
 
 export const selectIsRecording = (state: SessionState) =>
-    state.status === 'listening' || state.status === 'processing'
+    state.status === 'listening' || state.status === 'processing' || state.status === 'paused'
 
 export const selectCanStart = (state: SessionState) =>
     state.status === 'idle' || state.status === 'completed' || state.status === 'error'
